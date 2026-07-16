@@ -1,0 +1,2135 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>آینده نگر · رنگ‌نامه</title>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800;900&family=Roboto:wght@400;500;700&family=Open+Sans:wght@400;600;700&family=Lora:wght@400;600&family=Playfair+Display:wght@400;700&family=Dancing+Script:wght@400;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ============================================================
+       تم ساده و مینیمال – بدون نئون، بدون شیشه‌ای سنگین
+       ============================================================ */
+    :root {
+      --bg: #f5f7fb;
+      --bg2: #eef0f4;
+      --surface: #ffffff;
+      --surface2: #f0f2f6;
+      --border: #dce0e8;
+      --border-strong: #c8cdd8;
+      --text: #1e1e2a;
+      --text-dim: #6b7080;
+      --primary: #4f6ef7;
+      --primary-light: #e8ecff;
+      --primary-dark: #3a56d4;
+      --danger: #e74c5e;
+      --danger-light: #ffe8eb;
+      --success: #2ecc71;
+      --gold: #f1c40f;
+      --radius: 14px;
+      --shadow: 0 4px 12px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04);
+      --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.10);
+      --safe-bottom: env(safe-area-inset-bottom, 12px);
+      --transition: 0.2s ease;
+    }
+
+    [data-theme="dark"] {
+      --bg: #12131c;
+      --bg2: #1a1b26;
+      --surface: #222330;
+      --surface2: #2c2d3d;
+      --border: #3a3b4e;
+      --border-strong: #4e5068;
+      --text: #ececf0;
+      --text-dim: #9a9db0;
+      --primary: #6b8aff;
+      --primary-light: #2a3050;
+      --primary-dark: #4f6ef7;
+      --danger: #f05a6e;
+      --danger-light: #3d1e26;
+      --success: #2ecc71;
+      --gold: #f1c40f;
+      --shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.5);
+    }
+
+    /* ============================================================
+       RESET & BASE
+       ============================================================ */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    html,
+    body {
+      background: var(--bg);
+      font-family: 'Vazirmatn', 'BNazanin', 'B Nazanin', Tahoma, Arial, sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+      transition: background var(--transition), color var(--transition);
+      overscroll-behavior-y: contain;
+    }
+    input,
+    textarea {
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    /* ============================================================
+       HEADER
+       ============================================================ */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 56px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.02);
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo-img {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      object-fit: cover;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .logo-text {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.3px;
+      background: linear-gradient(135deg, var(--primary), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .header-actions {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .header-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface2);
+      color: var(--text-dim);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      transition: background var(--transition), border-color var(--transition);
+      touch-action: manipulation;
+      flex-shrink: 0;
+    }
+    .header-btn:active {
+      background: var(--border);
+      border-color: var(--border-strong);
+    }
+
+    /* ============================================================
+       PAGES
+       ============================================================ */
+    .page {
+      display: none;
+      position: relative;
+      z-index: 1;
+      padding-bottom: 100px;
+    }
+    .page.active {
+      display: block;
+    }
+    .page-inner {
+      padding: 16px 16px 120px;
+      max-width: 600px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    /* ============================================================
+       SEARCH
+       ============================================================ */
+    .search-wrap {
+      padding: 12px 16px 6px;
+      position: sticky;
+      top: 56px;
+      z-index: 10;
+      background: var(--bg);
+    }
+    .search-input {
+      width: 100%;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 0 14px;
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    .search-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-light);
+    }
+    .search-input::placeholder {
+      color: var(--text-dim);
+    }
+
+    /* ============================================================
+       TABS
+       ============================================================ */
+    .tabs-wrap {
+      padding: 8px 16px 4px;
+      position: relative;
+      z-index: 1;
+    }
+    .tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 4px 0;
+    }
+    .tabs::-webkit-scrollbar {
+      display: none;
+    }
+    .tab {
+      flex-shrink: 0;
+      padding: 6px 14px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-dim);
+      font-size: 12px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      touch-action: manipulation;
+    }
+    .tab .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 2px 8px rgba(79, 110, 247, 0.25);
+    }
+    .tab:active {
+      transform: scale(0.96);
+    }
+
+    /* ============================================================
+       SECTION TITLE
+       ============================================================ */
+    .section-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-dim);
+      letter-spacing: 0.3px;
+      padding: 12px 4px 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ============================================================
+       COLOR GRID
+       ============================================================ */
+    .color-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      contain: content;
+    }
+    @media (min-width: 400px) {
+      .color-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .color-card {
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: box-shadow var(--transition), transform var(--transition), border-color var(--transition);
+      touch-action: manipulation;
+      contain: content;
+      content-visibility: auto;
+      contain-intrinsic-size: 130px;
+    }
+    .color-card:active {
+      transform: scale(0.97);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--primary);
+    }
+    .color-swatch {
+      height: 80px;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-end;
+      padding: 6px;
+    }
+    .color-swatch .action-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: rgba(0, 0, 0, 0.4);
+      backdrop-filter: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: #fff;
+      opacity: 0.7;
+      transition: opacity var(--transition), background var(--transition), transform var(--transition);
+      touch-action: manipulation;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      line-height: 1;
+    }
+    .action-btn svg {
+      width: 14px;
+      height: 14px;
+      fill: currentColor;
+      stroke: none;
+    }
+    .action-btn:active {
+      transform: scale(1.08);
+      opacity: 1;
+    }
+    .fav-btn {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+    }
+    .fav-btn.active {
+      background: var(--danger);
+      color: #fff;
+      opacity: 1;
+    }
+    .fav-btn .heart-icon {
+      transition: fill 0.2s;
+    }
+    .fav-btn.active .heart-icon {
+      fill: #fff;
+    }
+    .fav-btn:not(.active) .heart-icon {
+      fill: none;
+      stroke: #fff;
+      stroke-width: 2;
+    }
+
+    .color-info {
+      padding: 8px 10px 10px;
+    }
+    .color-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .color-hex {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-dim);
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+      text-align: right;
+    }
+    .copied-badge {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.2s;
+      border-radius: var(--radius);
+      font-size: 28px;
+      pointer-events: none;
+    }
+    .color-card.copied .copied-badge {
+      opacity: 1;
+    }
+
+    /* ============================================================
+       EMPTY STATE
+       ============================================================ */
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--text-dim);
+    }
+    .empty-state .icon {
+      font-size: 40px;
+      margin-bottom: 12px;
+    }
+    .empty-state .title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .empty-state .desc {
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    /* ============================================================
+       TOAST
+       ============================================================ */
+    .toast {
+      position: fixed;
+      bottom: calc(100px + var(--safe-bottom));
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      opacity: 0;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-hover);
+      color: var(--text);
+      padding: 10px 20px;
+      border-radius: 16px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 500;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* ============================================================
+       CREATE PAGE
+       ============================================================ */
+    .create-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .preview-swatch {
+      height: 120px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      margin-bottom: 18px;
+      transition: background 0.15s;
+      display: flex;
+      align-items: flex-end;
+      padding: 10px;
+    }
+    .preview-swatch .preview-hex {
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.3px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(0, 0, 0, 0.5);
+      color: #fff;
+      direction: ltr;
+    }
+    .field-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-dim);
+      margin-bottom: 6px;
+      display: block;
+    }
+    .field-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+      align-items: center;
+    }
+    input[type="color"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 48px;
+      height: 42px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: none;
+      cursor: pointer;
+      flex-shrink: 0;
+      padding: 0;
+    }
+    input[type="color"]::-webkit-color-swatch-wrapper {
+      padding: 0;
+      border-radius: 10px;
+    }
+    input[type="color"]::-webkit-color-swatch {
+      border: none;
+      border-radius: 10px;
+    }
+    .text-input {
+      flex: 1;
+      height: 42px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text);
+      padding: 0 12px;
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    .text-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-light);
+    }
+    .text-input[dir="rtl"] {
+      text-align: right;
+    }
+    .save-btn {
+      width: 100%;
+      height: 48px;
+      border-radius: 12px;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(79, 110, 247, 0.25);
+      transition: background var(--transition), transform 0.15s, box-shadow var(--transition);
+      touch-action: manipulation;
+    }
+    .save-btn:active {
+      transform: scale(0.97);
+      background: var(--primary-dark);
+      box-shadow: 0 2px 8px rgba(79, 110, 247, 0.3);
+    }
+
+    /* ============================================================
+       SETTINGS
+       ============================================================ */
+    .settings-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 6px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .settings-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      gap: 12px;
+    }
+    .settings-row+.settings-row {
+      border-top: 1px solid var(--border);
+    }
+    .settings-row .label-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .settings-row .settings-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--bg2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+    .settings-row .settings-text {
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .settings-row .settings-sub {
+      font-size: 11px;
+      color: var(--text-dim);
+      margin-top: 2px;
+    }
+    .switch {
+      width: 46px;
+      height: 26px;
+      border-radius: 20px;
+      background: var(--border);
+      border: 1px solid var(--border-strong);
+      position: relative;
+      cursor: pointer;
+      flex-shrink: 0;
+      touch-action: manipulation;
+      transition: background 0.25s;
+    }
+    .switch .knob {
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #fff;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    }
+    .switch.on {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+    .switch.on .knob {
+      transform: translateX(-18px);
+    }
+    .danger-btn {
+      width: 100%;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--danger);
+      background: var(--danger-light);
+      color: var(--danger);
+      font-size: 13px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background var(--transition), transform 0.15s;
+    }
+    .danger-btn:active {
+      transform: scale(0.97);
+      background: var(--danger);
+      color: #fff;
+    }
+    .about-text {
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-dim);
+      margin-top: 12px;
+      line-height: 2;
+      padding: 0 8px;
+    }
+    .about-text strong {
+      color: var(--text);
+    }
+    .about-text .flag-green {
+      color: var(--success);
+      font-weight: 800;
+    }
+    .about-text .flag-white {
+      color: var(--text);
+      font-weight: 800;
+      background: rgba(0,0,0,0.05);
+      padding: 0 6px;
+      border-radius: 4px;
+    }
+    .about-text .flag-red {
+      color: var(--danger);
+      font-weight: 800;
+    }
+    .contact-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--bg2);
+      padding: 10px 16px;
+      border-radius: 12px;
+      margin: 12px 0;
+      direction: ltr;
+      font-family: monospace;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--primary);
+      border: 1px dashed var(--border-strong);
+    }
+
+    /* ============================================================
+       PALETTE TOOLS
+       ============================================================ */
+    .palette-tools {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .palette-tools button {
+      padding: 6px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background var(--transition), transform 0.15s;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .palette-tools button svg {
+      width: 14px;
+      height: 14px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+    }
+    .palette-tools button:active {
+      transform: scale(0.95);
+      background: var(--bg2);
+    }
+
+    /* ============================================================
+       BOTTOM NAV
+       ============================================================ */
+    .bottom-nav {
+      position: fixed;
+      bottom: max(12px, var(--safe-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 2px;
+      padding: 6px 8px;
+      border-radius: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-hover);
+      z-index: 300;
+      contain: content;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+    .nav-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      border: none;
+      background: transparent;
+      color: var(--text-dim);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: all var(--transition);
+      position: relative;
+    }
+    .nav-btn svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      transition: stroke var(--transition);
+    }
+    .nav-btn.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(79, 110, 247, 0.25);
+      transform: translateY(-4px);
+    }
+    .nav-btn:active {
+      transform: scale(0.92);
+    }
+    .nav-btn.active:active {
+      transform: translateY(-4px) scale(0.94);
+    }
+    .nav-btn .nav-label {
+      display: none;
+    }
+    @media (min-width: 480px) {
+      .bottom-nav {
+        gap: 4px;
+        padding: 6px 12px;
+      }
+      .nav-btn {
+        width: auto;
+        padding: 0 12px;
+        gap: 6px;
+      }
+      .nav-btn .nav-label {
+        display: inline;
+        font-size: 12px;
+        font-weight: 600;
+      }
+      .nav-btn svg {
+        width: 18px;
+        height: 18px;
+      }
+    }
+
+    /* ============================================================
+       FONTS PAGE
+       ============================================================ */
+    .font-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 8px;
+    }
+    @media (min-width: 400px) {
+      .font-grid {
+        grid-template-columns: 1fr 1fr 1fr;
+      }
+    }
+    .font-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: all var(--transition);
+      box-shadow: var(--shadow);
+      touch-action: manipulation;
+    }
+    .font-card:active {
+      transform: scale(0.96);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-hover);
+    }
+    .font-card .font-preview {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--text);
+      direction: ltr;
+    }
+    .font-card .font-name {
+      font-size: 11px;
+      color: var(--text-dim);
+      font-weight: 600;
+      direction: ltr;
+    }
+    .font-card .font-copy-badge {
+      margin-top: 6px;
+      font-size: 10px;
+      color: var(--primary);
+      opacity: 0.6;
+    }
+
+    /* انتخاب فونت و نوشتن اسم */
+    .font-selector {
+      margin-top: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .font-selector .selected-font {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 8px 0;
+      padding: 8px;
+      border-radius: 8px;
+      background: var(--bg2);
+      direction: ltr;
+      text-align: center;
+    }
+    .font-selector .name-input {
+      width: 100%;
+      height: 42px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text);
+      padding: 0 12px;
+      font-size: 16px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition);
+      margin-top: 8px;
+    }
+    .font-selector .name-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-light);
+    }
+    .font-selector .apply-font-btn {
+      margin-top: 12px;
+      width: 100%;
+      height: 44px;
+      border-radius: 12px;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background var(--transition), transform 0.15s;
+    }
+    .font-selector .apply-font-btn:active {
+      transform: scale(0.97);
+      background: var(--primary-dark);
+    }
+
+    .font-result-wrapper {
+      margin-top: 12px;
+      background: var(--bg2);
+      border-radius: 10px;
+      padding: 12px;
+      position: relative;
+      border: 1px solid var(--border);
+    }
+    .font-result-wrapper .result-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-dim);
+      margin-bottom: 6px;
+      display: block;
+    }
+    .font-result-wrapper .result-text {
+      font-size: 22px;
+      font-weight: 700;
+      direction: ltr;
+      text-align: center;
+      padding: 4px 0;
+      min-height: 44px;
+      word-break: break-word;
+    }
+    .font-result-wrapper .copy-result-btn {
+      position: absolute;
+      left: 8px;
+      top: 8px;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-dim);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      transition: all var(--transition);
+      touch-action: manipulation;
+    }
+    .font-result-wrapper .copy-result-btn:active {
+      transform: scale(0.9);
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* ============================================================
+       SUPPORT PAGE
+       ============================================================ */
+    .support-box {
+      text-align: center;
+      padding: 40px 20px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .support-box .big-icon {
+      font-size: 56px;
+      margin-bottom: 16px;
+      display: block;
+    }
+    .support-box .title {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .support-box .desc {
+      font-size: 14px;
+      color: var(--text-dim);
+    }
+
+    /* ============================================================
+       MODAL
+       ============================================================ */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 400;
+      background: rgba(0, 0, 0, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+      padding: 20px;
+    }
+    .modal-overlay.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-box {
+      max-width: 380px;
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow-hover);
+      transform: scale(0.95) translateY(20px);
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s;
+      opacity: 0;
+    }
+    .modal-overlay.show .modal-box {
+      transform: scale(1) translateY(0);
+      opacity: 1;
+    }
+    .modal-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    .modal-body {
+      font-size: 14px;
+      color: var(--text-dim);
+      line-height: 1.6;
+    }
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .modal-actions button {
+      flex: 1;
+      height: 44px;
+      border-radius: 12px;
+      border: none;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.15s, background var(--transition);
+    }
+    .modal-actions button:active {
+      transform: scale(0.96);
+    }
+    .modal-btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(79, 110, 247, 0.25);
+    }
+    .modal-btn-primary:active {
+      background: var(--primary-dark);
+    }
+    .modal-btn-secondary {
+      background: var(--bg2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .modal-btn-secondary:active {
+      background: var(--border);
+    }
+
+    /* ============================================================
+       RESPONSIVE
+       ============================================================ */
+    @media (max-width: 380px) {
+      .color-grid {
+        gap: 8px;
+      }
+      .color-swatch {
+        height: 70px;
+      }
+      .tab {
+        font-size: 11px;
+        padding: 5px 10px;
+      }
+      .logo-text {
+        font-size: 16px;
+      }
+      .font-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ==================== HEADER ==================== -->
+  <header>
+    <div class="logo">
+      <img class="logo-img" src="InShot_20260712_161951935.png" alt="لوگو" onerror="this.style.display='none'" />
+      <span class="logo-text">آینده نگر</span>
+    </div>
+    <div class="header-actions">
+      <button class="header-btn" id="themeBtn" title="تغییر تم" aria-label="تغییر تم">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== PAGE: HOME ==================== -->
+  <section class="page active" id="page-home">
+    <div class="search-wrap">
+      <input class="search-input" id="searchInput" type="text" placeholder="جستجوی رنگ ..." aria-label="جستجوی رنگ" />
+    </div>
+    <div class="tabs-wrap">
+      <div class="tabs" id="tabs">
+        <button class="tab active" data-cat="all"><span class="dot" style="background:var(--primary)"></span>همه</button>
+        <button class="tab" data-cat="pink"><span class="dot" style="background:#FF69B4"></span>صورتی</button>
+        <button class="tab" data-cat="purple"><span class="dot" style="background:#9400D3"></span>بنفش</button>
+        <button class="tab" data-cat="red"><span class="dot" style="background:#DC143C"></span>قرمز</button>
+        <button class="tab" data-cat="orange"><span class="dot" style="background:#FF8C00"></span>نارنجی</button>
+        <button class="tab" data-cat="yellow"><span class="dot" style="background:#FFD700"></span>زرد</button>
+        <button class="tab" data-cat="green"><span class="dot" style="background:#00FF7F"></span>سبز</button>
+        <button class="tab" data-cat="teal"><span class="dot" style="background:#00CED1"></span>فیروزه‌ای</button>
+        <button class="tab" data-cat="blue"><span class="dot" style="background:#1E90FF"></span>آبی</button>
+        <button class="tab" data-cat="brown"><span class="dot" style="background:#A52A2A"></span>قهوه‌ای</button>
+        <button class="tab" data-cat="white"><span class="dot" style="background:#FFFFFF;border:1px solid var(--border)"></span>سفید</button>
+        <button class="tab" data-cat="gray"><span class="dot" style="background:#808080"></span>خاکستری</button>
+      </div>
+    </div>
+    <div class="page-inner" style="padding-top:0;">
+      <div id="homeContent"></div>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE: PALETTE ==================== -->
+  <section class="page" id="page-palette">
+    <div class="page-inner">
+      <div class="section-title">پالت من</div>
+      <div class="palette-tools">
+        <button id="sortPaletteBtn">
+          <svg viewBox="0 0 24 24"><path d="M3 8l4-4 4 4M7 4v16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          مرتب‌سازی
+        </button>
+        <button id="clearPaletteBtn">
+          <svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M10 11v6M14 11v6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          پاک کردن همه
+        </button>
+      </div>
+      <div id="paletteContent"></div>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE: CREATE ==================== -->
+  <section class="page" id="page-create">
+    <div class="page-inner">
+      <div class="section-title">ساخت رنگ خودم</div>
+      <div class="create-card">
+        <div class="preview-swatch" id="previewSwatch">
+          <span class="preview-hex" id="previewHex">#BF00FF</span>
+        </div>
+        <label class="field-label">انتخاب رنگ</label>
+        <div class="field-row">
+          <input type="color" id="colorPicker" value="#bf00ff" />
+          <input type="text" class="text-input" id="hexInput" value="#BF00FF" maxlength="7" placeholder="#RRGGBB" />
+        </div>
+        <label class="field-label">اسم رنگ</label>
+        <div class="field-row">
+          <input type="text" class="text-input" id="nameInput" dir="rtl" placeholder="مثلاً: بنفش شب" />
+        </div>
+        <button class="save-btn" id="saveColorBtn">✨ ذخیره در پالت من</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE: FONTS ==================== -->
+  <section class="page" id="page-fonts">
+    <div class="page-inner">
+      <div class="section-title">انتخاب فونت و نوشتن اسم</div>
+      <div class="font-grid" id="fontGrid"></div>
+
+      <div class="font-selector">
+        <div style="font-size:13px;font-weight:600;color:var(--text-dim);margin-bottom:4px;">فونت انتخاب‌شده:</div>
+        <div class="selected-font" id="selectedFontDisplay" style="font-family:Vazirmatn,sans-serif;">Vazirmatn</div>
+        <input type="text" class="name-input" id="fontNameInput" placeholder="اسم خود را با این فونت بنویسید ..." />
+        <button class="apply-font-btn" id="applyFontBtn">✏️ اعمال فونت روی اسم</button>
+
+        <div class="font-result-wrapper">
+          <span class="result-label">نتیجه با فونت انتخاب‌شده:</span>
+          <div class="result-text" id="fontResult">متن شما</div>
+          <button class="copy-result-btn" id="copyFontResultBtn" title="کپی متن با فونت" aria-label="کپی متن با فونت">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE: SETTINGS ==================== -->
+  <section class="page" id="page-settings">
+    <div class="page-inner">
+      <div class="section-title">درباره و تنظیمات</div>
+      <div class="settings-card">
+        <div class="settings-row">
+          <div class="label-wrap">
+            <div class="settings-icon">🌗</div>
+            <div>
+              <div class="settings-text">حالت شب</div>
+              <div class="settings-sub">رنگ‌ها و پالت شما حفظ می‌مونه</div>
+            </div>
+          </div>
+          <div class="switch" id="themeSwitch"><div class="knob"></div></div>
+        </div>
+        <div class="settings-row" style="border-top:1px solid var(--border);">
+          <div class="label-wrap">
+            <div class="settings-icon">🗑️</div>
+            <div>
+              <div class="settings-text">پاک کردن پالت</div>
+              <div class="settings-sub">همه رنگ‌های ذخیره‌شده حذف می‌شن</div>
+            </div>
+          </div>
+          <button class="danger-btn" id="clearPaletteBtn2" style="width:auto;padding:0 16px;">پاک کن</button>
+        </div>
+      </div>
+
+      <!-- توضیحات -->
+      <div class="settings-card" style="padding:16px;">
+        <div class="about-text">
+          <div style="font-size:15px;font-weight:800;margin-bottom:8px;">
+            <span style="color:var(--primary);">به نام خداوند حکیم</span>
+            <span style="color:var(--text);">که جان ورد در این زندگی حکومت</span>
+          </div>
+          <p style="margin-bottom:8px;">
+            سلام می‌کنم به کاربرانی که این برنامه را نصب کردند. این برنامه یک برنامه خیلی خفن زیبا است. شما می‌توانید داخل این برنامه کدهای رنگی که برای قالب‌های مورد نظرتان هست انتخاب کنید.
+          </p>
+          <p style="margin-bottom:8px;">
+            <strong>تیم آینده نگر</strong> یکی از برنامه‌نویس‌های ماهر و مهندسین کامپیوتر ارشد هستند و در تلاش هستند خودشان را به دکترا برسانند و آینده نگر خیلی برنامه‌های بازی سه‌بعدی و یا چیزهای ارایه خواهد داد که شما ازش خوشتان بیاد و استفاده کنید. ممنون از شما بزرگواران شیردل.
+          </p>
+          <div style="display:flex;gap:12px;justify-content:center;margin:12px 0;flex-wrap:wrap;font-size:18px;font-weight:800;">
+            <span class="flag-green">جمهوری</span>
+            <span style="color:var(--text);">→</span>
+            <span class="flag-white">اسلامی</span>
+            <span style="color:var(--text);">→</span>
+            <span class="flag-red">ایران</span>
+          </div>
+          <div style="margin:12px 0;font-weight:600;color:var(--text);">
+            برای ارتباط با این گروه می‌توانید از طریق پیام‌رسان روبیکا برای فعلاً ارتباط برقرار کنید:
+          </div>
+          <div class="contact-row">
+            <span>🆔</span>
+            <span style="direction:ltr;font-family:monospace;">AyandehNagre</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE: SUPPORT ==================== -->
+  <section class="page" id="page-support">
+    <div class="page-inner">
+      <div class="section-title">پشتیبانی</div>
+      <div class="support-box">
+        <span class="big-icon">🛠️</span>
+        <div class="title">به زودی ...</div>
+        <div class="desc">ما در حال راه‌اندازی بخش پشتیبانی هستیم. لطفاً شکیبا باشید.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TOAST ==================== -->
+  <div class="toast" id="toast">✅ کپی شد!</div>
+
+  <!-- ==================== MODAL ==================== -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-box">
+      <div class="modal-title" id="modalTitle">عنوان</div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-actions">
+        <button class="modal-btn-secondary" id="modalCancel">انصراف</button>
+        <button class="modal-btn-primary" id="modalConfirm">تأیید</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== BOTTOM NAV ==================== -->
+  <nav class="bottom-nav" id="bottomNav">
+    <button class="nav-btn" data-page="palette" aria-label="پالت من">
+      <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 12.2a8.8 6.8 0 1 1-17.6 0c0-4.3 4.9-8.2 7.6-10.3a1.6 1.6 0 0 1 2 0c2.7 2.1 8 6 8 10.3Z"/><circle cx="8.5" cy="12" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="8" r="1.1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="12" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="15.5" r="1.1" fill="currentColor" stroke="none"/></svg>
+      <span class="nav-label">پالت</span>
+    </button>
+    <button class="nav-btn" data-page="create" aria-label="ساخت رنگ">
+      <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+      <span class="nav-label">ساخت</span>
+    </button>
+    <button class="nav-btn active" data-page="home" aria-label="خانه">
+      <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9a1 1 0 0 0 1 1H9a1 1 0 0 0 1-1v-4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v4a1 1 0 0 0 1 1h2.5a1 1 0 0 0 1-1v-9"/></svg>
+      <span class="nav-label">خانه</span>
+    </button>
+    <button class="nav-btn" data-page="fonts" aria-label="فونت">
+      <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 10 5h1.5L16.5 19"/><path d="M6.6 14.5h8.3"/><path d="M18.5 10.5v8.5"/><path d="M17 10.7c.6-.4 1.3-.6 1.8-.5.9.2 1.4 1 1.2 1.8-.2.7-.9 1-1.6 1.2.9.1 1.8.5 1.9 1.5.2 1.1-.6 2-1.9 2-.7 0-1.4-.2-1.9-.6"/></svg>
+      <span class="nav-label">فونت</span>
+    </button>
+    <button class="nav-btn" data-page="settings" aria-label="تنظیمات">
+      <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 13.8c.1-.6.1-1.2 0-1.8l1.6-1.2-1.6-2.8-1.9.5a7.4 7.4 0 0 0-1.6-.9L15.5 4h-3l-.4 2.6c-.6.2-1.1.5-1.6.9l-1.9-.5-1.6 2.8 1.6 1.2c-.1.6-.1 1.2 0 1.8L5 14.8l1.6 2.8 1.9-.5c.5.4 1 .7 1.6.9l.4 2.6h3l.4-2.6c.6-.2 1.1-.5 1.6-.9l1.9.5 1.6-2.8-1.6-1.2Z"/></svg>
+      <span class="nav-label">تنظیمات</span>
+    </button>
+    <button class="nav-btn" data-page="support" aria-label="پشتیبانی">
+      <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      <span class="nav-label">پشتیبانی</span>
+    </button>
+  </nav>
+
+  <!-- ==================== SCRIPTS ==================== -->
+  <script>
+    // ────────────────────────────────────────────────────────────────
+    // 1. THEME
+    // ────────────────────────────────────────────────────────────────
+    (function() {
+      var t = 'dark';
+      try {
+        var saved = localStorage.getItem('cc_theme');
+        if (saved === 'light' || saved === 'dark') t = saved;
+      } catch (e) {}
+      document.documentElement.setAttribute('data-theme', t);
+      window.__theme = t;
+    })();
+
+    // ────────────────────────────────────────────────────────────────
+    // 2. STORE
+    // ────────────────────────────────────────────────────────────────
+    const Store = {
+      get(key) {
+        try { return localStorage.getItem('cc_' + key); } catch (e) { return null; }
+      },
+      set(key, val) {
+        try { localStorage.setItem('cc_' + key, val); } catch (e) {}
+      }
+    };
+
+    // ────────────────────────────────────────────────────────────────
+    // 3. COLOR DATA
+    // ────────────────────────────────────────────────────────────────
+    const COLORS = {
+      pink: [
+        { name: 'Pink', fa: 'صورتی', hex: '#FFC0CB' },
+        { name: 'LightPink', fa: 'صورتی روشن', hex: '#FFB6C1' },
+        { name: 'HotPink', fa: 'صورتی شاد', hex: '#FF69B4' },
+        { name: 'DeepPink', fa: 'صورتی پررنگ', hex: '#FF1493' },
+        { name: 'PaleVioletRed', fa: 'صورتی بنفش کم‌رنگ', hex: '#DB7093' },
+        { name: 'MediumVioletRed', fa: 'صورتی بنفش متوسط', hex: '#C71585' },
+      ],
+      purple: [
+        { name: 'Lavender', fa: 'لاوندر', hex: '#E6E6FA' },
+        { name: 'Thistle', fa: 'خار بنفش', hex: '#D8BFD8' },
+        { name: 'Plum', fa: 'آلویی', hex: '#DDA0DD' },
+        { name: 'Orchid', fa: 'ارکیده', hex: '#DA70D6' },
+        { name: 'Violet', fa: 'بنفش روشن', hex: '#EE82EE' },
+        { name: 'Fuchsia', fa: 'فوشیا', hex: '#FF00FF' },
+        { name: 'Magenta', fa: 'سرخابی', hex: '#FF00FF' },
+        { name: 'MediumOrchid', fa: 'ارکیده متوسط', hex: '#BA55D3' },
+        { name: 'DarkOrchid', fa: 'ارکیده تیره', hex: '#9932CC' },
+        { name: 'DarkViolet', fa: 'بنفش تیره', hex: '#9400D3' },
+        { name: 'BlueViolet', fa: 'بنفش آبی', hex: '#8A2BE2' },
+        { name: 'DarkMagenta', fa: 'سرخابی تیره', hex: '#8B008B' },
+        { name: 'Purple', fa: 'بنفش', hex: '#800080' },
+        { name: 'MediumPurple', fa: 'بنفش متوسط', hex: '#9370DB' },
+        { name: 'MediumSlateBlue', fa: 'آبی سربی متوسط', hex: '#7B68EE' },
+        { name: 'SlateBlue', fa: 'آبی سربی', hex: '#6A5ACD' },
+        { name: 'DarkSlateBlue', fa: 'آبی سربی تیره', hex: '#483D8B' },
+        { name: 'RebeccaPurple', fa: 'بنفش ربکا', hex: '#663399' },
+        { name: 'Indigo', fa: 'نیلی', hex: '#4B0082' },
+      ],
+      red: [
+        { name: 'LightSalmon', fa: 'صورتی ماهی روشن', hex: '#FFA07A' },
+        { name: 'Salmon', fa: 'صورتی ماهی', hex: '#FA8072' },
+        { name: 'DarkSalmon', fa: 'صورتی ماهی تیره', hex: '#E9967A' },
+        { name: 'LightCoral', fa: 'مرجانی روشن', hex: '#F08080' },
+        { name: 'IndianRed', fa: 'قرمز هندی', hex: '#CD5C5C' },
+        { name: 'Crimson', fa: 'زرشکی', hex: '#DC143C' },
+        { name: 'Red', fa: 'قرمز', hex: '#FF0000' },
+        { name: 'FireBrick', fa: 'آجری', hex: '#B22222' },
+        { name: 'DarkRed', fa: 'قرمز تیره', hex: '#8B0000' },
+      ],
+      orange: [
+        { name: 'Orange', fa: 'نارنجی', hex: '#FFA500' },
+        { name: 'DarkOrange', fa: 'نارنجی تیره', hex: '#FF8C00' },
+        { name: 'Coral', fa: 'مرجانی', hex: '#FF7F50' },
+        { name: 'Tomato', fa: 'گوجه‌ای', hex: '#FF6347' },
+        { name: 'OrangeRed', fa: 'نارنجی قرمز', hex: '#FF4500' },
+      ],
+      yellow: [
+        { name: 'Gold', fa: 'طلایی', hex: '#FFD700' },
+        { name: 'Yellow', fa: 'زرد', hex: '#FFFF00' },
+        { name: 'LightYellow', fa: 'زرد روشن', hex: '#FFFFE0' },
+        { name: 'LemonChiffon', fa: 'لیمویی شیفون', hex: '#FFFACD' },
+        { name: 'LightGoldenRodYellow', fa: 'زرد طلایی روشن', hex: '#FAFAD2' },
+        { name: 'PapayaWhip', fa: 'پاپایا', hex: '#FFEFD5' },
+        { name: 'Moccasin', fa: 'موکاسین', hex: '#FFE4B5' },
+        { name: 'PeachPuff', fa: 'هلویی', hex: '#FFDAB9' },
+        { name: 'PaleGoldenRod', fa: 'طلایی کم‌رنگ', hex: '#EEE8AA' },
+        { name: 'Khaki', fa: 'خاکی', hex: '#F0E68C' },
+        { name: 'DarkKhaki', fa: 'خاکی تیره', hex: '#BDB76B' },
+      ],
+      green: [
+        { name: 'GreenYellow', fa: 'سبز زرد', hex: '#ADFF2F' },
+        { name: 'Chartreuse', fa: 'شارتروز', hex: '#7FFF00' },
+        { name: 'LawnGreen', fa: 'سبز چمنی', hex: '#7CFC00' },
+        { name: 'Lime', fa: 'لیمویی سبز', hex: '#00FF00' },
+        { name: 'LimeGreen', fa: 'سبز لیمویی', hex: '#32CD32' },
+        { name: 'PaleGreen', fa: 'سبز کم‌رنگ', hex: '#98FB98' },
+        { name: 'LightGreen', fa: 'سبز روشن', hex: '#90EE90' },
+        { name: 'MediumSpringGreen', fa: 'سبز بهاری متوسط', hex: '#00FA9A' },
+        { name: 'SpringGreen', fa: 'سبز بهاری', hex: '#00FF7F' },
+        { name: 'MediumSeaGreen', fa: 'سبز دریایی متوسط', hex: '#3CB371' },
+        { name: 'SeaGreen', fa: 'سبز دریایی', hex: '#2E8B57' },
+        { name: 'ForestGreen', fa: 'سبز جنگلی', hex: '#228B22' },
+        { name: 'Green', fa: 'سبز', hex: '#008000' },
+        { name: 'DarkGreen', fa: 'سبز تیره', hex: '#006400' },
+        { name: 'YellowGreen', fa: 'زرد سبز', hex: '#9ACD32' },
+        { name: 'OliveDrab', fa: 'زیتونی خاکی', hex: '#6B8E23' },
+        { name: 'DarkOliveGreen', fa: 'زیتونی تیره', hex: '#556B2F' },
+        { name: 'MediumAquaMarine', fa: 'فیروزه‌ای متوسط', hex: '#66CDAA' },
+        { name: 'DarkSeaGreen', fa: 'سبز دریایی تیره', hex: '#8FBC8F' },
+        { name: 'LightSeaGreen', fa: 'سبز دریایی روشن', hex: '#20B2AA' },
+        { name: 'DarkCyan', fa: 'فیروزه‌ای تیره', hex: '#008B8B' },
+        { name: 'Teal', fa: 'سبزآبی', hex: '#008080' },
+      ],
+      teal: [
+        { name: 'Aqua', fa: 'آبی فیروزه‌ای', hex: '#00FFFF' },
+        { name: 'Cyan', fa: 'سایان', hex: '#00FFFF' },
+        { name: 'LightCyan', fa: 'سایان روشن', hex: '#E0FFFF' },
+        { name: 'PaleTurquoise', fa: 'فیروزه‌ای کم‌رنگ', hex: '#AFEEEE' },
+        { name: 'Aquamarine', fa: 'آکوامارین', hex: '#7FFFD4' },
+        { name: 'Turquoise', fa: 'فیروزه‌ای', hex: '#40E0D0' },
+        { name: 'MediumTurquoise', fa: 'فیروزه‌ای متوسط', hex: '#48D1CC' },
+        { name: 'DarkTurquoise', fa: 'فیروزه‌ای تیره', hex: '#00CED1' },
+      ],
+      blue: [
+        { name: 'CadetBlue', fa: 'آبی کاده', hex: '#5F9EA0' },
+        { name: 'SteelBlue', fa: 'آبی فولادی', hex: '#4682B4' },
+        { name: 'LightSteelBlue', fa: 'آبی فولادی روشن', hex: '#B0C4DE' },
+        { name: 'LightBlue', fa: 'آبی روشن', hex: '#ADD8E6' },
+        { name: 'PowderBlue', fa: 'آبی پودری', hex: '#B0E0E6' },
+        { name: 'LightSkyBlue', fa: 'آبی آسمانی روشن', hex: '#87CEFA' },
+        { name: 'SkyBlue', fa: 'آبی آسمانی', hex: '#87CEEB' },
+        { name: 'CornflowerBlue', fa: 'آبی گل ذرت', hex: '#6495ED' },
+        { name: 'DeepSkyBlue', fa: 'آبی آسمانی پررنگ', hex: '#00BFFF' },
+        { name: 'DodgerBlue', fa: 'آبی داجر', hex: '#1E90FF' },
+        { name: 'RoyalBlue', fa: 'آبی سلطنتی', hex: '#4169E1' },
+        { name: 'Blue', fa: 'آبی', hex: '#0000FF' },
+      ],
+      brown: [
+        { name: 'Cornsilk', fa: 'بلال', hex: '#FFF8DC' },
+        { name: 'BlanchedAlmond', fa: 'بادامی', hex: '#FFEBCD' },
+        { name: 'Bisque', fa: 'بیسکی', hex: '#FFE4C4' },
+        { name: 'NavajoWhite', fa: 'سفید ناواهو', hex: '#FFDEAD' },
+        { name: 'Wheat', fa: 'گندمی', hex: '#F5DEB3' },
+        { name: 'BurlyWood', fa: 'چوبی روشن', hex: '#DEB887' },
+        { name: 'Tan', fa: 'برنزه', hex: '#D2B48C' },
+        { name: 'RosyBrown', fa: 'قهوه‌ای صورتی', hex: '#BC8F8F' },
+        { name: 'SandyBrown', fa: 'قهوه‌ای شنی', hex: '#F4A460' },
+        { name: 'GoldenRod', fa: 'طلایی تیره', hex: '#DAA520' },
+        { name: 'DarkGoldenRod', fa: 'طلایی خیلی تیره', hex: '#B8860B' },
+        { name: 'Peru', fa: 'پرویی', hex: '#CD853F' },
+        { name: 'Chocolate', fa: 'شکلاتی', hex: '#D2691E' },
+        { name: 'Olive', fa: 'زیتونی', hex: '#808000' },
+        { name: 'SaddleBrown', fa: 'قهوه‌ای زینی', hex: '#8B4513' },
+        { name: 'Sienna', fa: 'قهوه‌ای سینا', hex: '#A0522D' },
+        { name: 'Brown', fa: 'قهوه‌ای', hex: '#A52A2A' },
+        { name: 'Maroon', fa: 'زرشکی تیره', hex: '#800000' },
+      ],
+      white: [
+        { name: 'White', fa: 'سفید', hex: '#FFFFFF' },
+        { name: 'Snow', fa: 'برفی', hex: '#FFFAFA' },
+        { name: 'HoneyDew', fa: 'خربزه‌ای', hex: '#F0FFF0' },
+        { name: 'MintCream', fa: 'نعنایی', hex: '#F5FFFA' },
+        { name: 'Azure', fa: 'لاجوردی روشن', hex: '#F0FFFF' },
+        { name: 'AliceBlue', fa: 'آبی آلیس', hex: '#F0F8FF' },
+        { name: 'GhostWhite', fa: 'سفید روحی', hex: '#F8F8FF' },
+        { name: 'WhiteSmoke', fa: 'سفید دودی', hex: '#F5F5F5' },
+        { name: 'SeaShell', fa: 'صدفی', hex: '#FFF5EE' },
+        { name: 'Beige', fa: 'بژ', hex: '#F5F5DC' },
+        { name: 'OldLace', fa: 'توری کهنه', hex: '#FDF5E6' },
+        { name: 'FloralWhite', fa: 'سفید گلی', hex: '#FFFAF0' },
+        { name: 'Ivory', fa: 'عاجی', hex: '#FFFFF0' },
+        { name: 'AntiqueWhite', fa: 'سفید عتیقه', hex: '#FAEBD7' },
+        { name: 'Linen', fa: 'کتانی', hex: '#FAF0E6' },
+        { name: 'LavenderBlush', fa: 'لاوندر صورتی', hex: '#FFF0F5' },
+        { name: 'MistyRose', fa: 'رز مه‌آلود', hex: '#FFE4E1' },
+      ],
+      gray: [
+        { name: 'Gainsboro', fa: 'خاکستری روشن', hex: '#DCDCDC' },
+        { name: 'LightGray', fa: 'خاکستری کم‌رنگ', hex: '#D3D3D3' },
+        { name: 'Silver', fa: 'نقره‌ای', hex: '#C0C0C0' },
+        { name: 'DarkGray', fa: 'خاکستری تیره', hex: '#A9A9A9' },
+        { name: 'DimGray', fa: 'خاکستری کدر', hex: '#696969' },
+        { name: 'Gray', fa: 'خاکستری', hex: '#808080' },
+        { name: 'LightSlateGray', fa: 'خاکستری سربی روشن', hex: '#778899' },
+        { name: 'SlateGray', fa: 'خاکستری سربی', hex: '#708090' },
+        { name: 'DarkSlateGray', fa: 'خاکستری سربی تیره', hex: '#2F4F4F' },
+        { name: 'Black', fa: 'مشکی', hex: '#000000' },
+      ]
+    };
+
+    const CAT_TITLES = {
+      pink: 'رنگ‌های صورتی',
+      purple: 'رنگ‌های بنفش',
+      red: 'رنگ‌های قرمز',
+      orange: 'رنگ‌های نارنجی',
+      yellow: 'رنگ‌های زرد',
+      green: 'رنگ‌های سبز',
+      teal: 'رنگ‌های فیروزه‌ای',
+      blue: 'رنگ‌های آبی',
+      brown: 'رنگ‌های قهوه‌ای',
+      white: 'رنگ‌های سفید',
+      gray: 'رنگ‌های خاکستری',
+    };
+
+    // ────────────────────────────────────────────────────────────────
+    // 4. HELPERS
+    // ────────────────────────────────────────────────────────────────
+    function normalizeHex(hex) {
+      if (!hex) return null;
+      hex = hex.trim();
+      if (hex[0] !== '#') hex = '#' + hex;
+      if (/^#[0-9a-fA-F]{3}$/.test(hex)) {
+        hex = '#' + hex.slice(1).split('').map(c => c + c).join('');
+      }
+      if (!/^#[0-9a-fA-F]{6}$/.test(hex)) return null;
+      return hex.toUpperCase();
+    }
+
+    function generateId() {
+      return 'c' + Date.now() + Math.floor(Math.random() * 10000);
+    }
+
+    // ────────────────────────────────────────────────────────────────
+    // 5. PALETTE STATE
+    // ────────────────────────────────────────────────────────────────
+    let palette = [];
+
+    function loadPalette() {
+      try {
+        const raw = Store.get('palette');
+        palette = raw ? JSON.parse(raw) : [];
+      } catch (e) { palette = []; }
+    }
+
+    function savePalette() {
+      Store.set('palette', JSON.stringify(palette));
+      homeDirty = true;
+    }
+
+    function addToPalette(hex, name) {
+      hex = normalizeHex(hex);
+      if (!hex) return false;
+      if (palette.some(p => p.hex === hex && p.name === name)) return false;
+      palette.push({ id: generateId(), hex, name: name || hex, ts: Date.now() });
+      savePalette();
+      return true;
+    }
+
+    function removeFromPalette(id) {
+      palette = palette.filter(p => p.id !== id);
+      savePalette();
+    }
+
+    function isFavorited(hex, name) {
+      return palette.some(p => p.hex === hex && p.name === name);
+    }
+
+    // ────────────────────────────────────────────────────────────────
+    // 6. TOAST
+    // ────────────────────────────────────────────────────────────────
+    let toastTimer;
+
+    function showToast(msg, emoji = '✅') {
+      const t = document.getElementById('toast');
+      t.textContent = emoji + ' ' + msg;
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 2000);
+    }
+
+    // ────────────────────────────────────────────────────────────────
+    // 7. MODAL
+    // ────────────────────────────────────────────────────────────────
+    let modalResolve = null;
+
+    function showModal(title, bodyHTML, confirmText = 'تأیید') {
+      return new Promise((resolve) => {
+        const overlay = document.getElementById('modalOverlay');
+        document.getElementById('modalTitle').textContent = title;
+        document.getElementById('modalBody').innerHTML = bodyHTML;
+        document.querySelector('.modal-btn-primary').textContent = confirmText;
+        overlay.classList.add('show');
+        modalResolve = resolve;
+      });
+    }
+
+    document.getElementById('modalCancel').addEventListener('click', () => {
+      document.getElementById('modalOverlay').classList.remove('show');
+      if (modalResolve) modalResolve(false);
+      modalResolve = null;
+    });
+    document.getElementById('modalConfirm').addEventListener('click', () => {
+      document.getElementById('modalOverlay').classList.remove('show');
+      if (modalResolve) modalResolve(true);
+      modalResolve = null;
+    });
+    document.getElementById('modalOverlay').addEventListener('click', (e) => {
+      if (e.target === e.currentTarget) {
+        document.getElementById('modalOverlay').classList.remove('show');
+        if (modalResolve) modalResolve(false);
+        modalResolve = null;
+      }
+    });
+
+    // ────────────────────────────────────────────────────────────────
+    // 8. COPY
+    // ────────────────────────────────────────────────────────────────
+    function fallbackCopy(text) {
+      const dummy = document.createElement('textarea');
+      dummy.value = text;
+      dummy.style.cssText =
+        'position:fixed;opacity:0;top:0;left:0;pointer-events:none';
+      document.body.appendChild(dummy);
+      dummy.focus();
+      dummy.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(dummy);
+      return ok;
+    }
+
+    async function copyToClipboard(text) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+        return fallbackCopy(text);
+      } catch (_) {
+        return fallbackCopy(text);
+      }
+    }
+
+    // ────────────────────────────────────────────────────────────────
+    // 9. RENDER: HOME
+    // ────────────────────────────────────────────────────────────────
+    let activeCat = 'all';
+    let searchQuery = '';
+    let homeDirty = true;
+
+    function renderHome() {
+      const container = document.getElementById('homeContent');
+      const fragment = document.createDocumentFragment();
+
+      const cats = activeCat === 'all' ? Object.keys(COLORS) : [activeCat];
+      let hasItems = false;
+
+      cats.forEach(cat => {
+        const colors = COLORS[cat];
+        if (!colors) return;
+        let filtered = colors.filter(c =>
+          c.fa.includes(searchQuery) ||
+          c.hex.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          c.name.toLowerCase().includes(searchQuery.toLowerCase())
+        );
+        if (filtered.length === 0) return;
+        hasItems = true;
+
+        const title = document.createElement('div');
+        title.className = 'section-title';
+        title.textContent = CAT_TITLES[cat] || cat;
+        fragment.appendChild(title);
+
+        const grid = document.createElement('div');
+        grid.className = 'color-grid';
+
+        filtered.forEach(color => {
+          const card = document.createElement('div');
+          card.className = 'color-card';
+          card.dataset.hex = color.hex;
+          card.dataset.name = color.fa;
+          const fav = isFavorited(color.hex, color.fa);
+          card.innerHTML = `
+            <div class="card-press">
+              <div class="color-swatch" style="background:${color.hex}">
+                <button class="action-btn fav-btn ${fav ? 'active' : ''}" data-hex="${color.hex}" data-name="${color.fa}" aria-label="ذخیره در پالت">
+                  <svg class="heart-icon" viewBox="0 0 24 24" width="14" height="14"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                </button>
+                <button class="action-btn copy-btn" aria-label="کپی">
+                  <svg viewBox="0 0 24 24" width="14" height="14"><rect x="9" y="9" width="13" height="13" rx="2" stroke="currentColor" stroke-width="2" fill="none"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+                </button>
+              </div>
+              <div class="color-info">
+                <div class="color-name">${color.fa}</div>
+                <div class="color-hex">${color.hex}</div>
+              </div>
+              <div class="copied-badge">✅</div>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+
+        fragment.appendChild(grid);
+      });
+
+      if (!hasItems) {
+        const empty = document.createElement('div');
+        empty.className = 'empty-state';
+        empty.innerHTML = `
+          <div class="icon">🔍</div>
+          <div class="title">رنگی پیدا نشد</div>
+          <div class="desc">با جستجوی دیگری امتحان کن</div>
+        `;
+        fragment.appendChild(empty);
+      }
+
+      container.innerHTML = '';
+      container.appendChild(fragment);
+      homeDirty = false;
+    }
+
+    // ────────────────────────────────────────────────────────────────
+    // 10. RENDER: PALETTE
+    // ────────────────────────────────────────────────────────────────
+    function renderPalette() {
+      const container = document.getElementById('paletteContent');
+      if (palette.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <div class="icon">🎨</div>
+            <div class="title">پالت شما خالیه</div>
+            <div class="desc">با ضربه روی قلب یا ساخت رنگ جدید، پالت خودتون رو بسازید.</div>
+          </div>`;
+        return;
+      }
+
+      const grid = document.createElement('div');
+      grid.className = 'color-grid';
+
+      const sorted = [...palette].reverse();
+      sorted.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'color-card';
+        card.dataset.hex = item.hex;
+        card.dataset.name = item.name;
+        card.dataset.id = item.id;
+        card.innerHTML = `
+          <div class="card-press">
+            <div class="color-swatch" style="background:${item.hex}">
+              <button class="action-btn fav-btn active" data-id="${item.id}" aria-label="حذف از پالت" style="background:var(--danger);color:#fff;">
+                <svg viewBox="0 0 24 24" width="14" height="14"><polyline points="3 6 5 6 21 6" stroke="currentColor" stroke-width="2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" stroke="currentColor" stroke-width="2"/><line x1="10" y1="11" x2="10" y2="17" stroke="currentColor" stroke-width="2"/><line x1="14" y1="11" x2="14" y2="17" stroke="currentColor" stroke-width="2"/></svg>
+              </button>
+              <button class="action-btn copy-btn" aria-label="کپی">
+                <svg viewBox="0 0 24 24" width="14" height="14"><rect x="9" y="9" width="13" height="13" rx="2" stroke="currentColor" stroke-width="2" fill="none"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+              </button>
+              <button class="action-btn edit-btn" data-id="${item.id}" aria-label="ویرایش" style="position:absolute;bottom:6px;right:6px;background:rgba(0,0,0,0.5);">
+                <svg viewBox="0 0 24 24" width="14" height="14"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" stroke="currentColor" stroke-width="2" fill="none"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+              </button>
+            </div>
+            <div class="color-info">
+              <div class="color-name">${item.name}</div>
+              <div class="color-hex">${item.hex}</div>
+            </div>
+            <div class="copied-badge">✅</div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      container.innerHTML = '';
+      container.appendChild(grid);
+    }
+
+    // ────────────────────────────────────────────────────────────────
+    // 11. EVENT DELEGATION
+    // ────────────────────────────────────────────────────────────────
+    // Home
+    document.getElementById('homeContent').addEventListener('click', async (e) => {
+      const favBtn = e.target.closest('.fav-btn');
+      if (favBtn) {
+        e.stopPropagation();
+        const hex = favBtn.dataset.hex;
+        const name = favBtn.dataset.name;
+        if (favBtn.classList.contains('active')) {
+          const entry = palette.find(p => p.hex === hex && p.name === name);
+          if (entry) {
+            removeFromPalette(entry.id);
+            favBtn.classList.remove('active');
+            showToast('از پالت حذف شد', '🗑️');
+            renderPalette();
+            homeDirty = true;
+          }
+        } else {
+          if (addToPalette(hex, name)) {
+            favBtn.classList.add('active');
+            showToast('به پالت اضافه شد', '❤️');
+            renderPalette();
+            homeDirty = true;
+          } else {
+            showToast('قبلاً اضافه شده', '⚠️');
+          }
+        }
+        return;
+      }
+
+      const copyBtn = e.target.closest('.copy-btn');
+      if (copyBtn) {
+        e.stopPropagation();
+        const card = copyBtn.closest('.color-card');
+        const hex = card.dataset.hex;
+        const ok = await copyToClipboard(hex);
+        if (ok) {
+          card.classList.add('copied');
+          setTimeout(() => card.classList.remove('copied'), 700);
+          showToast('کپی شد: ' + hex, '📋');
+        } else {
+          showToast('کپی نشد!', '❌');
+        }
+        return;
+      }
+    });
+
+    // Palette
+    document.getElementById('paletteContent').addEventListener('click', async (e) => {
+      const delBtn = e.target.closest('.fav-btn');
+      if (delBtn) {
+        e.stopPropagation();
+        const id = delBtn.dataset.id;
+        const entry = palette.find(p => p.id === id);
+        if (entry) {
+          const confirm = await showModal(
+            'حذف از پالت',
+            `آیا از حذف <strong>${entry.name}</strong> (${entry.hex}) مطمئنی؟`,
+            'حذف'
+          );
+          if (confirm) {
+            removeFromPalette(id);
+            renderPalette();
+            homeDirty = true;
+            showToast('حذف شد', '🗑️');
+          }
+        }
+        return;
+      }
+
+      const copyBtn = e.target.closest('.copy-btn');
+      if (copyBtn) {
+        e.stopPropagation();
+        const card = copyBtn.closest('.color-card');
+        const hex = card.dataset.hex;
+        const ok = await copyToClipboard(hex);
+        if (ok) {
+          card.classList.add('copied');
+          setTimeout(() => card.classList.remove('copied'), 700);
+          showToast('کپی شد: ' + hex, '📋');
+        } else {
+          showToast('کپی نشد!', '❌');
+        }
+        return;
+      }
+
+      const editBtn = e.target.closest('.edit-btn');
+      if (editBtn) {
+        e.stopPropagation();
+        const id = editBtn.dataset.id;
+        const entry = palette.find(p => p.id === id);
+        if (!entry) return;
+        const newName = prompt('نام جدید برای ' + entry.name + ':', entry.name);
+        if (newName !== null && newName.trim() !== '') {
+          entry.name = newName.trim();
+          savePalette();
+          renderPalette();
+          homeDirty = true;
+          showToast('نام به‌روز شد', '✏️');
+        } else if (newName === '') {
+          showToast('نام نمی‌تواند خالی باشد', '⚠️');
+        }
+        return;
+      }
+    });
+
+    // ────────────────────────────────────────────────────────────────
+    // 12. TABS
+    // ────────────────────────────────────────────────────────────────
+    let tabLock = false;
+    document.getElementById('tabs').addEventListener('click', (e) => {
+      if (tabLock) return;
+      const tab = e.target.closest('.tab');
+      if (!tab) return;
+      tabLock = true;
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      activeCat = tab.dataset.cat;
+      renderHome();
+      setTimeout(() => { tabLock = false; }, 150);
+    });
+
+    // ────────────────────────────────────────────────────────────────
+    // 13. SEARCH
+    // ────────────────────────────────────────────────────────────────
+    let searchTimer;
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => {
+        searchQuery = e.target.value.trim();
+        renderHome();
+      }, 200);
+    });
+
+    // ────────────────────────────────────────────────────────────────
+    // 14. NAVIGATION
+    // ────────────────────────────────────────────────────────────────
+    let navLock = false;
+
+    function showPage(name) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      const target = document.getElementById('page-' + name);
+      if (target) target.classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.page === name);
+      });
+      if (name === 'home') {
+        if (homeDirty) renderHome();
+        document.getElementById('searchInput').value = '';
+        searchQuery = '';
+      }
+      if (name === 'palette') renderPalette();
+      if (name === 'fonts') renderFonts();
+      window.scrollTo(0, 0);
+    }
+
+    document.getElementById('bottomNav').addEventListener('click', (e) => {
+      if (navLock) return;
+      const btn = e.target.closest('.nav-btn');
+      if (!btn) return;
+      navLock = true;
+      showPage(btn.dataset.page);
+      setTimeout(() => { navLock = false; }, 200);
+    });
+
+    // ────────────────────────────────────────────────────────────────
+    // 15. CREATE COLOR
+    // ────────────────────────────────────────────────────────────────
+    const colorPicker = document.getElementById('colorPicker');
+    const hexInput = document.getElementById('hexInput');
+    const nameInput = document.getElementById('nameInput');
+    const previewSwatch = document.getElementById('previewSwatch');
+    const previewHex = document.getElementById('previewHex');
+
+    function updatePreview(hex) {
+      const norm = normalizeHex(hex);
+      if (!norm) return;
+      previewSwatch.style.background = norm;
+      previewHex.textContent = norm;
+    }
+
+    colorPicker.addEventListener('input', () => {
+      const val = colorPicker.value.toUpperCase();
+      hexInput.value = val;
+      updatePreview(val);
+    });
+
+    hexInput.addEventListener('input', () => {
+      const norm = normalizeHex(hexInput.value);
+      if (norm) {
+        colorPicker.value = norm;
+        updatePreview(norm);
+      }
+    });
+
+    document.getElementById('saveColorBtn').addEventListener('click', () => {
+      const hex = normalizeHex(hexInput.value) || colorPicker.value.toUpperCase();
+      if (!hex) { showToast('کد رنگ معتبر نیست', '❌'); return; }
+      const name = nameInput.value.trim() || hex;
+      if (palette.some(p => p.hex === hex && p.name === name)) {
+        showToast('این رنگ قبلاً در پالت هست', '⚠️');
+        return;
+      }
+      if (addToPalette(hex, name)) {
+        showToast('به پالت اضافه شد', '❤️');
+        nameInput.value = '';
+        renderPalette();
+        homeDirty = true;
+      } else {
+        showToast('خطا در ذخیره', '❌');
+      }
+    });
+
+    // ────────────────────────────────────────────────────────────────
+    // 16. SETTINGS & TOOLS
+    // ────────────────────────────────────────────────────────────────
+    // Theme
+    let isDark = document.documentElement.getAttribute('data-theme') !== 'light';
+
+    function applyThemeUI() {
+      document.getElementById('themeSwitch').classList.toggle('on', isDark);
+    }
+    applyThemeUI();
+
+    function toggleTheme() {
+      isDark = !isDark;
+      document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+      applyThemeUI();
+      Store.set('theme', isDark ? 'dark' : 'light');
+    }
+
+    document.getElementById('themeBtn').addEventListener('click', toggleTheme);
+    document.getElementById('themeSwitch').addEventListener('click', toggleTheme);
+
+    // Clear palette (from settings too)
+    async function clearPalette() {
+      if (palette.length === 0) { showToast('پالت خالیه', '📭'); return; }
+      const ok = await showModal(
+        'پاک کردن پالت',
+        'همه رنگ‌های ذخیره‌شده حذف می‌شن. مطمئنی؟',
+        'پاک کن'
+      );
+      if (ok) {
+        palette = [];
+        savePalette();
+        renderPalette();
+        homeDirty = true;
+        showToast('پالت پاک شد', '🗑️');
+      }
+    }
+
+    document.getElementById('clearPaletteBtn').addEventListener('click', clearPalette);
+    document.getElementById('clearPaletteBtn2').addEventListener('click', clearPalette);
+
+    // Sort
+    let sortAsc = true;
+    document.getElementById('sortPaletteBtn').addEventListener('click', () => {
+      palette.sort((a, b) => {
+        const cmp = a.name.localeCompare(b.name);
+        return sortAsc ? cmp : -cmp;
+      });
+      sortAsc = !sortAsc;
+      savePalette();
+      renderPalette();
+      showToast('مرتب‌سازی شد', '🗂️');
+    });
+
+    // ────────────────────────────────────────────────────────────────
+    // 17. FONTS
+    // ────────────────────────────────────────────────────────────────
+    const FONT_LIST = [
+      { name: 'Vazirmatn', family: 'Vazirmatn' },
+      { name: 'Roboto', family: 'Roboto' },
+      { name: 'Open Sans', family: 'Open Sans' },
+      { name: 'Lora', family: 'Lora' },
+      { name: 'Playfair Display', family: 'Playfair Display' },
+      { name: 'Dancing Script', family: 'Dancing Script' },
+      { name: 'Amiri', family: 'Amiri' },
+    ];
+
+    let selectedFontFamily = 'Vazirmatn';
+
+    function renderFonts() {
+      const grid = document.getElementById('fontGrid');
+      grid.innerHTML = '';
+      FONT_LIST.forEach(f => {
+        const card = document.createElement('div');
+        card.className = 'font-card';
+        card.dataset.font = f.family;
+        card.innerHTML = `
+          <div class="font-preview" style="font-family:'${f.family}',sans-serif;">نمونه متن</div>
+          <div class="font-name">${f.name}</div>
+          <div class="font-copy-badge">انتخاب فونت</div>
+        `;
+        card.addEventListener('click', () => {
+          selectedFontFamily = f.family;
+          document.getElementById('selectedFontDisplay').style.fontFamily = `'${f.family}',sans-serif`;
+          document.getElementById('selectedFontDisplay').textContent = f.family;
+          showToast('فونت انتخاب شد: ' + f.name, '🔤');
+          applyFontToName();
+        });
+        grid.appendChild(card);
+      });
+
+      // مقداردهی اولیه
+      document.getElementById('selectedFontDisplay').style.fontFamily = `'${selectedFontFamily}',sans-serif`;
+      document.getElementById('selectedFontDisplay').textContent = selectedFontFamily;
+      applyFontToName();
+    }
+
+    function applyFontToName() {
+      const input = document.getElementById('fontNameInput');
+      const result = document.getElementById('fontResult');
+      const text = input.value.trim() || 'متن شما';
+      result.style.fontFamily = `'${selectedFontFamily}',sans-serif`;
+      result.textContent = text;
+    }
+
+    document.getElementById('fontNameInput').addEventListener('input', applyFontToName);
+    document.getElementById('applyFontBtn').addEventListener('click', () => {
+      applyFontToName();
+      showToast('فونت روی اسم اعمال شد', '✏️');
+    });
+
+    // کپی کردن نتیجه فونت
+    document.getElementById('copyFontResultBtn').addEventListener('click', async () => {
+      const resultText = document.getElementById('fontResult').textContent;
+      if (!resultText || resultText === 'متن شما') {
+        showToast('ابتدا اسم خود را بنویسید', '⚠️');
+        return;
+      }
+      const ok = await copyToClipboard(resultText);
+      if (ok) {
+        showToast('متن با فونت کپی شد: ' + resultText, '📋');
+      } else {
+        showToast('کپی نشد!', '❌');
+      }
+    });
+
+    // ────────────────────────────────────────────────────────────────
+    // 18. INIT
+    // ────────────────────────────────────────────────────────────────
+    loadPalette();
+    renderHome();
+    renderPalette();
+    renderFonts();
+    updatePreview('#bf00ff');
+
+    document.addEventListener('selectstart', (e) => {
+      if (!['INPUT', 'TEXTAREA'].includes(e.target.tagName)) e.preventDefault();
+    });
+    document.addEventListener('contextmenu', (e) => {
+      if (!['INPUT', 'TEXTAREA'].includes(e.target.tagName)) e.preventDefault();
+    });
+  </script>
+</body>
+</html>
